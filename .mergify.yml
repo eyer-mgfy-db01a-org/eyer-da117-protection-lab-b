@@ -1,0 +1,15 @@
+queue_rules:
+  - name: da117b
+    queue_conditions:
+      - base = main
+    merge_conditions:
+      - check-success = da117-required-check
+
+pull_request_rules:
+  - name: da117b queue a labelled pull request
+    conditions:
+      - base = main
+      - label = da117-queue
+    actions:
+      queue:
+        name: da117b
